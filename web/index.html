@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>COP 3350 — Web & DNS Server</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0a1628;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .card {
+      background: #111f3a;
+      border: 2px solid #c9a84c;
+      border-radius: 12px;
+      max-width: 700px;
+      width: 100%;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 0 40px rgba(201,168,76,0.15);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #c9a84c44;
+      padding-bottom: 1.5rem;
+    }
+
+    .badge {
+      background: #c9a84c;
+      color: #0a1628;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #c9a84c;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 0.9rem;
+      color: #8899aa;
+      font-weight: 400;
+      margin-top: 0.2rem;
+    }
+
+    .status {
+      display: inline-block;
+      background: #0d3320;
+      color: #4ade80;
+      border: 1px solid #4ade8055;
+      border-radius: 20px;
+      padding: 0.25rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .item {
+      background: #0a1628;
+      border: 1px solid #1e3050;
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+
+    .item label {
+      display: block;
+      font-size: 0.7rem;
+      color: #c9a84c;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.3rem;
+    }
+
+    .item span {
+      font-size: 0.95rem;
+      color: #e0e8f0;
+      font-weight: 600;
+      font-family: 'Courier New', monospace;
+    }
+
+    .chain {
+      background: #0a1628;
+      border: 1px solid #1e3050;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chain-title {
+      font-size: 0.7rem;
+      color: #c9a84c;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.8rem;
+    }
+
+    .chain-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .chain-step {
+      font-size: 0.82rem;
+      color: #8899aa;
+      font-family: 'Courier New', monospace;
+    }
+
+    .chain-step span {
+      color: #4ade80;
+    }
+
+    .footer {
+      border-top: 1px solid #1e3050;
+      padding-top: 1rem;
+      font-size: 0.78rem;
+      color: #556677;
+      text-align: center;
+    }
+
+    .footer strong {
+      color: #8899aa;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div>
+        <h1>Web &amp; DNS Server</h1>
+        <h2>Florida Gulf Coast University &mdash; COP 3350: System Administration &amp; Programming</h2>
+      </div>
+    </div>
+
+    <div class="status">● Server Online</div>
+
+    <div class="grid">
+      <div class="item">
+        <label>Domain</label>
+        <span>web.fgcuproject.local</span>
+      </div>
+      <div class="item">
+        <label>IP Address</label>
+        <span>10.0.2.15</span>
+      </div>
+      <div class="item">
+        <label>Web Server</label>
+        <span>Apache 2.4 (Ubuntu)</span>
+      </div>
+      <div class="item">
+        <label>DNS Server</label>
+        <span>BIND9</span>
+      </div>
+      <div class="item">
+        <label>Hostname</label>
+        <span>Ubuntuu</span>
+      </div>
+      <div class="item">
+        <label>OS</label>
+        <span>Ubuntu 22.04.4 LTS</span>
+      </div>
+    </div>
+
+    <div class="chain">
+      <div class="chain-title">DNS Resolution Chain</div>
+      <div class="chain-steps">
+        <div class="chain-step">1. Browser requests <span>web.fgcuproject.local</span></div>
+        <div class="chain-step">2. systemd-resolved forwards to <span>BIND9 @ 127.0.0.1:53</span></div>
+        <div class="chain-step">3. BIND9 queries forward zone <span>fgcuproject.local</span></div>
+        <div class="chain-step">4. Returns <span>A record → 10.0.2.15</span></div>
+        <div class="chain-step">5. Browser connects to <span>Apache2 @ :80</span></div>
+        <div class="chain-step">6. VirtualHost matches <span>web.fgcuproject.local</span></div>
+        <div class="chain-step">7. Serves <span>/var/www/fgcuproject/index.html</span></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      COP 3350: System Administration <strong>Philip-Clinton Oho</strong> &mdash; COP 3350 Solo Project &mdash; Spring 2026amp; Programming <strong>Philip-Clinton Oho</strong> &mdash; COP 3350 Solo Project &mdash; Spring 2026mdash; Spring 2026
+    </div>
+  </div>
+</body>
+</html>
